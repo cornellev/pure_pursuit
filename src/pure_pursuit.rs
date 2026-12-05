@@ -1,4 +1,4 @@
-use crate::config::{LOOKAHEAD, WHEELBASE};
+use crate::config::{wheelbase_m, LOOKAHEAD};
 use crate::loc;
 use std::f64::consts::PI;
 
@@ -43,7 +43,7 @@ pub fn pure_pursuit(pose: loc::Pose, path: Vec<loc::Pose>) -> f64 {
     let dy = target.y() - loc.y();
     let alpha = wrap_angle(dy.atan2(dx) - pose.get_heading());
 
-    let a = 2.0 * WHEELBASE.to_meters() * alpha.sin();
+    let a = 2.0 * wheelbase_m() * alpha.sin();
     a.atan2(LOOKAHEAD.to_meters())
 }
 
